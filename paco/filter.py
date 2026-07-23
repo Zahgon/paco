@@ -7,16 +7,7 @@ from .assertions import assert_corofunction, assert_iter
 
 @asyncio.coroutine
 def assert_true(element):
-    """
-    Asserts that a given coroutine yields a true-like value.
-
-    Arguments:
-        element (mixed): element to evaluate.
-
-    Returns:
-        bool
-    """
-    return element
+    pass
 
 
 @overload
@@ -72,34 +63,21 @@ def filter(coro, iterable, assert_fn=None, limit=0, loop=None):
     assert_corofunction(coro=coro)
     assert_iter(iterable=iterable)
 
-    # Check valid or empty iterable
     if len(iterable) == 0:
         return iterable
 
-    # Reduced accumulator value
     results = [None] * len(iterable)
 
-    # Use a custom or default filter assertion function
     assert_fn = assert_fn or assert_true
 
-    # Create concurrent executor
     pool = ConcurrentExecutor(limit=limit, loop=loop)
 
-    # Reducer partial function for deferred coroutine execution
     def filterer(index, element):
-        @asyncio.coroutine
-        def wrapper():
-            result = yield from coro(element)
-            if (yield from assert_fn(result)):
-                results[index] = element
-        return wrapper
+        pass
 
-    # Iterate and attach coroutine for defer scheduling
     for index, element in enumerate(iterable):
         pool.add(filterer(index, element))
 
-    # Wait until all coroutines finish
     yield from pool.run(ignore_empty=True)
 
-    # Returns filtered elements
     return [x for x in results if x is not None]

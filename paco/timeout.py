@@ -5,61 +5,10 @@ from .decorator import decorate
 
 @decorate
 def timeout(coro, timeout=None, loop=None):
-    """
-    Wraps a given coroutine function, that when executed, if it takes more
-    than the given timeout in seconds to execute, it will be canceled and
-    raise an `asyncio.TimeoutError`.
-
-    This function is equivalent to Python standard
-    `asyncio.wait_for()` function.
-
-    This function can be used as decorator.
-
-    Arguments:
-        coro (coroutinefunction|coroutine): coroutine to wrap.
-        timeout (int|float): max wait timeout in seconds.
-        loop (asyncio.BaseEventLoop): optional event loop to use.
-
-    Raises:
-        TypeError: if coro argument is not a coroutine function.
-
-    Returns:
-        coroutinefunction: wrapper coroutine function.
-
-    Usage::
-
-        await paco.timeout(coro, timeout=10)
-
-    """
-    @asyncio.coroutine
-    def _timeout(coro):
-        return (yield from asyncio.wait_for(coro, timeout, loop=loop))
-
-    @asyncio.coroutine
-    def wrapper(*args, **kw):
-        return (yield from _timeout(coro(*args, **kw)))
-
-    return _timeout(coro) if asyncio.iscoroutine(coro) else wrapper
+    pass
 
 
 class TimeoutLimit(object):
-    """
-    Timeout limit context manager.
-
-    Useful in cases when you want to apply timeout logic around block
-    of code or in cases when asyncio.wait_for is not suitable.
-
-    Originally based on: https://github.com/aio-libs/async-timeout
-
-    Arguments:
-        timeout (int): value in seconds or None to disable timeout logic.
-        loop (asyncio.BaseEventLoop): asyncio compatible event loop.
-
-    Usage::
-
-        with paco.TimeoutLimit(0.1):
-            await paco.wait(task1, task2)
-    """
 
     def __init__(self, timeout, loop=None):
         self._timeout = timeout

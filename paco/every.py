@@ -51,34 +51,20 @@ def every(coro, iterable, limit=1, loop=None):
     assert_corofunction(coro=coro)
     assert_iter(iterable=iterable)
 
-    # Reduced accumulator value
     passes = True
 
-    # Handle empty iterables
     if len(iterable) == 0:
         return passes
 
-    # Create concurrent executor
     pool = ConcurrentExecutor(limit=limit, loop=loop)
 
-    # Tester function to guarantee the file is canceled.
     @asyncio.coroutine
     def tester(element):
-        nonlocal passes
-        if not passes:
-            return None
+        pass
 
-        if not (yield from coro(element)):
-            # Flag as not test passed
-            passes = False
-            # Force ignoring pending coroutines
-            pool.cancel()
-
-    # Iterate and attach coroutine for defer scheduling
     for element in iterable:
         pool.add(partial(tester, element))
 
-    # Wait until all coroutines finish
     yield from pool.run()
 
     return passes

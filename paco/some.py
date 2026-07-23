@@ -47,34 +47,20 @@ def some(coro, iterable, limit=0, timeout=None, loop=None):
     assert_corofunction(coro=coro)
     assert_iter(iterable=iterable)
 
-    # Reduced accumulator value
     passes = False
 
-    # If no items in iterable, return False
     if len(iterable) == 0:
         return passes
 
-    # Create concurrent executor
     pool = ConcurrentExecutor(limit=limit, loop=loop)
 
-    # Reducer partial function for deferred coroutine execution
     @asyncio.coroutine
     def tester(element):
-        nonlocal passes
-        if passes:
-            return None
+        pass
 
-        if (yield from coro(element)):
-            # Flag as not test passed
-            passes = True
-            # Force stop pending coroutines
-            pool.cancel()
-
-    # Iterate and attach coroutine for defer scheduling
     for element in iterable:
         pool.add(partial(tester, element))
 
-    # Wait until all coroutines finish
     yield from pool.run(timeout=timeout)
 
     return passes

@@ -59,7 +59,7 @@ def dropwhile(coro, iterable, loop=None):
 
     @asyncio.coroutine
     def filter_fn(element):
-        return (yield from coro(element))
+        pass
 
     return (yield from filter(filter_fn, iterable,
                               assert_fn=assert_fn, limit=1, loop=loop))

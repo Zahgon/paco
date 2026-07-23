@@ -6,10 +6,7 @@ from .decorator import overload
 
 @asyncio.coroutine
 def assert_false(element):
-    """
-    Asserts that a given coroutine yields a non-true value.
-    """
-    return not element
+    pass
 
 
 @overload
